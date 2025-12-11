@@ -1,0 +1,104 @@
+// main.scss
+@import 'variables';
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+/* Bloco: produtos */
+.produtos {
+    max-width: 640px;
+    width: 100%;
+    margin: 56px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1%;
+
+    @media (max-width: $breakpoint-tablet) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2%;
+        padding: 0 16px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 0 16px;
+    }
+}
+
+/* Bloco: produto */
+.produto {
+    background-color: white;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    /* Elemento: produto__imagem */
+    &__imagem {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    /* Elemento: produto__nome */
+    &__nome {
+        font-size: 1.2em;
+        margin: 12px 0 8px;
+        padding: 0 12px;
+        color: $cor-texto;
+        font-weight: 600;
+    }
+
+    /* Elemento: produto__descricao */
+    &__descricao {
+        color: $cor-texto-secundario;
+        font-size: 0.95em;
+        line-height: 1.4;
+        padding: 0 12px 12px;
+    }
+
+    /* Modificador: produto--destaque */
+    &--destaque {
+        border: 2px solid $cor-destaque;
+        padding: $spacing-base;
+        background-color: $cor-fundo-destaque;
+        position: relative;
+
+        &::before {
+            content: "DESTAQUE";
+            position: absolute;
+            top: $spacing-base;
+            right: $spacing-base;
+            background-color: $cor-destaque;
+            color: $cor-texto;
+            font-size: 0.7em;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .produto__nome {
+            color: $cor-texto-destaque;
+        }
+
+        .produto__descricao {
+            color: darken($cor-texto-secundario, 20%);
+        }
+    }
+}
